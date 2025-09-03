@@ -1,0 +1,168 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#74ebd5 0%,#acb6e5 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container{
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    padding: 40px 32px 32px 32px;
+    max-width: 350px;
+    width: 100%;
+    text-align: center;
+}
+
+h1{
+    margin-bottom: 24px;
+    color: #333;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+}
+
+.input-container{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    justify-content: center;
+}
+
+.visually-hidden{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+}
+
+#city-input{
+    padding: 10px 14px;
+    border: 1px solid #b2bec3;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.2s;
+    flex: 1;
+}
+
+#city-input:focus{
+    border-color: #74b9ff;
+}
+
+#city-input:hover{
+    border-color: #0984e3;
+    background: #f4f8fb;
+}
+
+#get-weather-btn{
+    padding: 10px 18px;
+    background: linear-gradient(90deg,#0984e3 0%,#6c5ce7 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s,transform 0.1s;
+    font-weight: 600;
+}
+
+#get-weather-btn:hover{
+    background: linear-gradient(90deg,#74b9ff 0%,#a29bfe 100%);
+    transform: translateY(-2px) scale(1.03);
+}
+
+#weather-info{
+    margin-top: 18px;
+    padding: 18px 0 10px 0;
+    border-radius: 12px;
+    background: #f1f2f6;
+    box-shadow: 0 2px 8px rgba(52, 73, 94, 0.07);
+    animation: fadeIn 0.5s;
+
+}
+
+#city-name{
+    margin: 0 0 8px 0;
+    color: #0984e3;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+#temperature{
+    font-size: 2.2rem;
+    color: #636e72;
+    margin: 0 0 6px 0;
+    font-weight: 700;
+}
+
+#description{
+    font-size: 1.1rem;
+    color: #636e72;
+    margin: 0;
+    text-transform: capitalize;
+}
+ 
+#error-message{
+    color: #d63031;
+    margin-top: 18px;
+    font-size: 1rem;
+    background: #ffeaea;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 1px 4px rgba(214, 48, 49, 0.07);
+    animation: shake 0.3s;
+}
+
+.hidden{
+    display: none;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake{
+    0%,100%{
+        transform: translateX(0);
+    }
+    25%{
+        transform: translateX(-5px);
+    }
+    50%{
+        transform: translateX(5px);
+    }
+    75%{
+        transform: translateX(5px);
+    }
+}
+
+@media (max-width:480px) {
+    .container{
+        padding: 24px 8px 16px 8px;
+        max-width: 95vw;
+    }
+
+    h1{
+        font-size: 1.4rem;
+    }
+
+    #temperature{
+        font-size: 1.8rem;
+    }
+}
